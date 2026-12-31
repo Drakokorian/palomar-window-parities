@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: Optimal window parities for binary reconstruction from unordered end counts
+  description: The proof classifies integer tests whose window parities recover a binary word up
+    to reversal from its unordered end counts.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 68R15
+sources:
+- title: Optimal window parities for binary reconstruction from unordered end counts
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12548v1
+  location: https://hexagonmath.org/2612.12548v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Reconstruction of a Single String from a Part of its Composition Multiset
+  id: https://arxiv.org/abs/2208.14963v2
+  type: paper
+  relationship: background
+  note: Z. Ye and O. Elishco studied ambiguity of reconstruction from these compositions.
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12548v1
+  relationship: adapts
+  note: The original Lean 4.35.0 development was packaged as a Lean 4.37.1 module using only Init.
+status:
+  scope: For a fixed deck, the selected offsets suffice for decoding and every separating bounded
+    label requires at least that many bits. The cost counts selected indices. The formal result
+    covers binary words and ignores path entries beyond the specified length.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with its standard library. Lean tactics and kernel reduction, Lake builds,
+      axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint credits AI with developing the result, proof and Lean formalization under
+    human direction and assisting with writing and verification. It does not identify a model version.
+    OpenAI Codex (GPT-6) packaged the proof for Lean 4.37.1, prepared the standalone statement and
+    ran local checks. Daniel Cahill directed the research. No independent human peer review or priority
+    determination is claimed.
+fidelity:
+  divergences: For a fixed deck, the selected offsets suffice for decoding and every separating
+    bounded label requires at least that many bits. The cost counts selected indices. The formal
+    result covers binary words and ignores path entries beyond the specified length.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: WindowBits
+  statements:
+  - source: Classification of universal tests
+    lean: WindowBits.classification
+    module: Solution
+    status: proved
+    note: For a fixed deck, the selected offsets suffice for decoding and every separating bounded
+      label requires at least that many bits. The cost counts selected indices. The formal result
+      covers binary words and ignores path entries beyond the specified length.
+  - source: Recovery up to reversal
+    lean: WindowBits.word_recovery
+    module: Solution
+    status: proved
+    note: For a fixed deck, the selected offsets suffice for decoding and every separating bounded
+      label requires at least that many bits. The cost counts selected indices. The formal result
+      covers binary words and ignores path entries beyond the specified length.
+  - source: Minimum bit count
+    lean: WindowBits.minimum_bits
+    module: Solution
+    status: proved
+    note: For a fixed deck, the selected offsets suffice for decoding and every separating bounded
+      label requires at least that many bits. The cost counts selected indices. The formal result
+      covers binary words and ignores path entries beyond the specified length.
+  - source: Decoder correctness
+    lean: WindowBits.decode_correct
+    module: Solution
+    status: proved
+    note: For a fixed deck, the selected offsets suffice for decoding and every separating bounded
+      label requires at least that many bits. The cost counts selected indices. The formal result
+      covers binary words and ignores path entries beyond the specified length.
+acknowledgements: Lean contributors, Comparator and Nanoda developers. Source authors and AI assistance
+  are listed above.
